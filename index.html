@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Primary SEO Meta Tags -->
+  <title>FormSnap India – Free Sarkari Form Photo &amp; Signature Resizer (20KB, 50KB, 100KB)</title>
+  <meta name="title" content="FormSnap India – Free Sarkari Form Photo &amp; Signature Resizer (20KB, 50KB, 100KB)">
+  <meta name="description" content="Free browser-based photo and signature resizer and KB compressor for Indian government and exam forms. Compress to 20KB, 50KB, or 100KB without uploading photos to any server.">
+  <meta name="keywords" content="sarkari form photo resizer, signature resizer online, compress photo to 50kb, resize photo to 20kb, exam form photo size, passport photo resizer india, formsnap india">
+  <meta name="author" content="FormSnap India">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1e3a8a">
+  <link rel="canonical" href="https://hitubaba.github.io/FormSnap/">
+
+  <!-- Open Graph / Social Sharing Tags -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hitubaba.github.io/FormSnap/">
+  <meta property="og:title" content="FormSnap India – Free Sarkari Form Photo &amp; Signature Resizer">
+  <meta property="og:description" content="Resize and compress exam form photos and signatures to exact KB limits right in your browser.">
+  <meta property="og:site_name" content="FormSnap India">
+  <meta property="og:locale" content="en_IN">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://hitubaba.github.io/FormSnap/">
+  <meta name="twitter:title" content="FormSnap India – Free Sarkari Form Photo &amp; Signature Resizer">
+  <meta name="twitter:description" content="Compress photo and signature to 20KB, 50KB, 100KB in your browser.">
+
+  <!-- Structured Data: WebApplication Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "FormSnap India",
+    "url": "https://hitubaba.github.io/FormSnap/",
+    "description": "Free client-side photo and signature resizer and file size compressor for application forms.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "inLanguage": "en-IN",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <!-- Structured Data: FAQPage Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Are my photos and signatures uploaded to a server?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. All image resizing and compression run locally inside your browser using HTML5 Canvas. Your images stay on your device."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I set an exact target KB size like 20KB, 50KB, or 100KB?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Choose a quick KB preset or enter any target size in KB, adjust width and height if needed, and download the resulting JPEG file."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why is JPEG recommended for form uploads?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Most online application portals accept JPG/JPEG files and enforce strict file size limits in KB, which JPEG compression handles efficiently."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #f3f6fc;
+      --surface: #ffffff;
+      --surface-alt: #eef2fa;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #0d9488;
+      --border: #cbd5e1;
+      --shadow: 0 8px 24px rgba(30, 58, 138, 0.08);
+      --radius: 14px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-alt: #1a2642;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-dark: #2563eb;
+      --accent: #2dd4bf;
+      --border: #263554;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), #172554);
+      color: #fff;
+      padding: 18px 0 34px;
+      margin-bottom: -18px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .theme-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.5rem, 3vw, 2.15rem);
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 740px;
+      font-size: 0.96rem;
+    }
+
+    .ad-slot {
+      margin: 22px 0;
+      padding: 14px;
+      border: 1px dashed var(--border);
+      background: var(--surface-alt);
+      border-radius: var(--radius);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      margin-bottom: 22px;
+    }
+
+    .upload-box {
+      border: 2px dashed var(--primary);
+      background: var(--surface-alt);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .upload-box input[type="file"] {
+      margin-top: 10px;
+      max-width: 100%;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .preset-btn {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .preset-btn.active, .preset-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--muted);
+    }
+
+    input[type="number"], input[type="text"], select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.98rem;
+      font-weight: 600;
+    }
+
+    .checkbox-inline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 26px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .btn-download {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .stat-label { font-size: 0.76rem; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+    .stat-val { font-size: 1.1rem; font-weight: 800; color: var(--primary); margin-top: 2px; }
+
+    .preview-wrap {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .preview-wrap img {
+      max-width: 100%;
+      max-height: 320px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    h2 { font-size: 1.25rem; margin-bottom: 12px; }
+
+    .faq-item { border-bottom: 1px solid var(--border); padding: 12px 0; }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-q { font-weight: 700; margin-bottom: 4px; }
+    .faq-a { color: var(--muted); font-size: 0.92rem; }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .tool-link-card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tool-link-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .tool-link-title { font-weight: 700; font-size: 0.98rem; color: var(--primary); margin-bottom: 4px; }
+    .tool-link-desc { font-size: 0.82rem; color: var(--muted); }
+
+    footer {
+      text-align: center;
+      padding: 26px 14px 40px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="topbar">
+        <div class="brand">
+          <span>FormSnap India</span>
+          <span class="badge">100% Browser Private</span>
+        </div>
+        <button id="themeToggle" class="theme-btn" type="button">Dark Mode</button>
+      </div>
+      <div class="hero">
+        <h1>Sarkari Form Photo &amp; Signature Resizer</h1>
+        <p>Resize and compress application photos and signatures to target KB sizes (20KB, 50KB, 100KB) and dimensions locally in your browser.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="ad-slot">Advertisement Space (AdSense Ready)</div>
+
+    <section class="card" aria-label="Photo and signature resizer">
+      <div class="upload-box">
+        <div style="font-weight:700;">Select Photo or Signature Image (JPG, PNG, WEBP)</div>
+        <div style="font-size:0.84rem; color:var(--muted);">Files never leave your device</div>
+        <input id="fileInput" type="file" accept="image/*" />
+      </div>
+
+      <div class="preset-row" aria-label="Quick KB and form presets">
+        <button class="preset-btn" type="button" data-kb="20" data-w="240" data-h="140">Signature ~20 KB</button>
+        <button class="preset-btn active" type="button" data-kb="50" data-w="350" data-h="450">Photo ~50 KB</button>
+        <button class="preset-btn" type="button" data-kb="100" data-w="450" data-h="550">Photo ~100 KB</button>
+        <button class="preset-btn" type="button" data-kb="30" data-w="300" data-h="120">Signature ~30 KB</button>
+      </div>
+
+      <div class="controls-grid">
+        <div>
+          <label for="targetKb">Target Size (KB)</label>
+          <input id="targetKb" type="number" min="5" max="2000" step="1" value="50" />
+        </div>
+
+        <div>
+          <label for="targetWidth">Width (px)</label>
+          <input id="targetWidth" type="number" min="20" max="4000" step="1" value="350" />
+        </div>
+
+        <div>
+          <label for="targetHeight">Height (px)</label>
+          <input id="targetHeight" type="number" min="20" max="4000" step="1" value="450" />
+        </div>
+
+        <div>
+          <label for="fileNameInput">Output File Name</label>
+          <input id="fileNameInput" type="text" value="form-photo-resized" />
+        </div>
+      </div>
+
+      <div class="action-row">
+        <label class="checkbox-inline" style="margin-top:0;">
+          <input id="keepAspect" type="checkbox" checked />
+          Keep aspect ratio when typing width/height
+        </label>
+      </div>
+
+      <div class="action-row">
+        <button id="processBtn" class="btn-primary" type="button">Resize &amp; Compress</button>
+        <a id="downloadLink" class="btn-download" href="#" download="form-photo-resized.jpg" style="display:none;">Download JPG</a>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat-box">
+          <div class="stat-label">Original Size</div>
+          <div id="origSizeText" class="stat-val">—</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Output Size</div>
+          <div id="outSizeText" class="stat-val">—</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Output Dimensions</div>
+          <div id="outDimText" class="stat-val">—</div>
+        </div>
+      </div>
+
+      <div class="preview-wrap">
+        <div id="statusMsg" style="color:var(--muted); font-size:0.9rem;">Upload an image above to preview and compress.</div>
+        <img id="previewImg" alt="Resized output preview" style="display:none; margin-top:10px;" />
+      </div>
+    </section>
+
+    <div class="ad-slot">Advertisement Space (In-Content Banner)</div>
+
+    <section class="card">
+      <h2>Common Questions</h2>
+      <div class="faq-item">
+        <div class="faq-q">Are my photos and signatures uploaded to a server?</div>
+        <div class="faq-a">No. All image resizing and compression run locally inside your browser using HTML5 Canvas. Your images stay on your device.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Can I set an exact target KB size like 20KB, 50KB, or 100KB?</div>
+        <div class="faq-a">Yes. Choose a quick KB preset or enter any target size in KB, adjust width and height if needed, and download the resulting JPEG file.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Why is JPEG recommended for form uploads?</div>
+        <div class="faq-a">Most online application portals accept JPG/JPEG files and enforce strict file size limits in KB, which JPEG compression handles efficiently.</div>
+      </div>
+    </section>
+
+    <!-- More Useful Tools Section (Up to 10 Links) -->
+    <section class="card" id="other-tools-section" aria-label="More useful tools">
+      <div style="margin-bottom: 12px;">
+        <h2 style="margin-bottom: 4px;">More Useful Tools</h2>
+        <p style="color: var(--muted); font-size: 0.9rem;">Explore other free browser-based utilities and calculators.</p>
+      </div>
+      <div class="tools-grid" id="moreToolsGrid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>FormSnap India – Free Browser-Based Form Photo &amp; Signature Utility</div>
+    </div>
+  </footer>
+
+  <script>
+    const MAX_OTHER_TOOLS = 10;
+
+    // Yahan apne 10 tools ke links add karein (jin slots ka url khali "" rahega, wo automatically hide honge)
+    const OTHER_TOOLS = [
+      {
+        title: "FinCalc India",
+        desc: "EMI, SIP, FD, GST & Discount calculator",
+        url: "https://hitubaba.github.io/FinCalc/"
+      },
+      {
+        title: "BhumiScale India",
+        desc: "Bigha, Biswa, Killa, Acre & Sq Ft converter",
+        url: "https://hitubaba.github.io/BhumiScale/"
+      },
+      {
+        title: "Tool Slot 3",
+        desc: "Add your next tool description here",
+        url: ""
+      },
+      {
+        title: "Tool Slot 4",
+        desc: "Add your next tool description here",
+        url: ""
+      },
+      {
+        title: "Tool Slot 5",
+        desc: "Add your next tool description here",
+        url: ""
+      },
+      {
+        title: "Tool Slot 6",
+        desc: "Add your next tool description here",
+        url: ""
+      },
+      {
+        title: "Tool Slot 7",
+        desc: "Add your next tool description here",
+        url: ""
+      },
+      {
+        title: "Tool Slot 8",
+        desc: "Add your next tool description here",
+        url: ""
+      },
+      {
+        title: "Tool Slot 9",
+        desc: "Add your next tool description here",
+        url: ""
+      },
+      {
+        title: "Tool Slot 10",
+        desc: "Add your next tool description here",
+        url: ""
+      }
+    ];
+
+    const fileInput = document.getElementById("fileInput");
+    const targetKbEl = document.getElementById("targetKb");
+    const targetWidthEl = document.getElementById("targetWidth");
+    const targetHeightEl = document.getElementById("targetHeight");
+    const fileNameInput = document.getElementById("fileNameInput");
+    const keepAspectEl = document.getElementById("keepAspect");
+    const processBtn = document.getElementById("processBtn");
+    const downloadLink = document.getElementById("downloadLink");
+    const origSizeText = document.getElementById("origSizeText");
+    const outSizeText = document.getElementById("outSizeText");
+    const outDimText = document.getElementById("outDimText");
+    const statusMsg = document.getElementById("statusMsg");
+    const previewImg = document.getElementById("previewImg");
+    const themeToggle = document.getElementById("themeToggle");
+
+    let loadedImg = null;
+    let originalBytes = 0;
+    let aspectRatio = 350 / 450;
+    let currentObjectUrl = null;
+
+    function formatKb(bytes) {
+      return `${(bytes / 1024).toFixed(1)} KB`;
+    }
+
+    function canvasToBlob(canvas, quality) {
+      return new Promise(resolve => {
+        canvas.toBlob(blob => resolve(blob), "image/jpeg", quality);
+      });
+    }
+
+    async function compressToTargetKb(canvas, targetKb) {
+      const targetBytes = Math.max(5, targetKb) * 1024;
+      let low = 0.08;
+      let high = 0.95;
+      let bestBlob = await canvasToBlob(canvas, 0.8);
+
+      for (let i = 0; i < 8; i++) {
+        const mid = (low + high) / 2;
+        const blob = await canvasToBlob(canvas, mid);
+        if (!blob) break;
+        bestBlob = blob;
+        if (blob.size > targetBytes) {
+          high = mid;
+        } else {
+          low = mid;
+        }
+      }
+      return bestBlob;
+    }
+
+    async function processImage() {
+      if (!loadedImg) {
+        statusMsg.textContent = "Please select a photo or signature image first.";
+        return;
+      }
+
+      const w = Math.max(20, parseInt(targetWidthEl.value, 10) || 350);
+      const h = Math.max(20, parseInt(targetHeightEl.value, 10) || 450);
+      const targetKb = Math.max(5, parseFloat(targetKbEl.value) || 50);
+
+      const canvas = document.createElement("canvas");
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext("2d");
+
+      // White background prevents black transparency in JPEGs
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, w, h);
+      ctx.drawImage(loadedImg, 0, 0, w, h);
+
+      statusMsg.textContent = "Compressing image...";
+      const blob = await compressToTargetKb(canvas, targetKb);
+      if (!blob) return;
+
+      if (currentObjectUrl) URL.revokeObjectURL(currentObjectUrl);
+      currentObjectUrl = URL.createObjectURL(blob);
+
+      previewImg.src = currentObjectUrl;
+      previewImg.style.display = "inline-block";
+      statusMsg.textContent = "Ready! Check preview and download your resized JPG.";
+
+      const cleanName = (fileNameInput.value || "form-photo-resized").replace(/[^a-zA-Z0-9-_]/g, "_");
+      downloadLink.href = currentObjectUrl;
+      downloadLink.download = `${cleanName}.jpg`;
+      downloadLink.style.display = "inline-block";
+
+      outSizeText.textContent = formatKb(blob.size);
+      outDimText.textContent = `${w} × ${h} px`;
+    }
+
+    fileInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      originalBytes = file.size;
+      origSizeText.textContent = formatKb(originalBytes);
+
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          loadedImg = img;
+          aspectRatio = img.width / img.height || 1;
+          targetWidthEl.value = img.width;
+          targetHeightEl.value = img.height;
+          processImage();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    targetWidthEl.addEventListener("input", () => {
+      if (!keepAspectEl.checked || !loadedImg) return;
+      const w = parseInt(targetWidthEl.value, 10);
+      if (w > 0) targetHeightEl.value = Math.round(w / aspectRatio);
+    });
+
+    targetHeightEl.addEventListener("input", () => {
+      if (!keepAspectEl.checked || !loadedImg) return;
+      const h = parseInt(targetHeightEl.value, 10);
+      if (h > 0) targetWidthEl.value = Math.round(h * aspectRatio);
+    });
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        targetKbEl.value = btn.getAttribute("data-kb");
+        if (!keepAspectEl.checked || !loadedImg) {
+          targetWidthEl.value = btn.getAttribute("data-w");
+          targetHeightEl.value = btn.getAttribute("data-h");
+        }
+        if (loadedImg) processImage();
+      });
+    });
+
+    processBtn.addEventListener("click", processImage);
+
+    themeToggle.addEventListener("click", () => {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      if (isDark) {
+        document.documentElement.removeAttribute("data-theme");
+        themeToggle.textContent = "Dark Mode";
+      } else {
+        document.documentElement.setAttribute("data-theme", "dark");
+        themeToggle.textContent = "Light Mode";
+      }
+    });
+
+    function renderOtherTools() {
+      const container = document.getElementById("moreToolsGrid");
+      const section = document.getElementById("other-tools-section");
+      if (!container || !section) return;
+
+      const activeTools = OTHER_TOOLS
+        .filter(item => item && item.url && item.title)
+        .slice(0, MAX_OTHER_TOOLS);
+
+      if (activeTools.length === 0) {
+        section.style.display = "none";
+        return;
+      }
+
+      section.style.display = "block";
+      container.innerHTML = activeTools.map(tool => `
+        <a class="tool-link-card" href="${tool.url}" target="_blank" rel="noopener noreferrer">
+          <div class="tool-link-title">${tool.title} →</div>
+          <div class="tool-link-desc">${tool.desc}</div>
+        </a>
+      `).join("");
+    }
+
+    renderOtherTools();
+  </script>
+</body>
+</html>
