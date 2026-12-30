@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hitubaba.github.io/FormSnap/sitemap.xml
